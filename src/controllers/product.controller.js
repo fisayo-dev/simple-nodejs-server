@@ -1,10 +1,12 @@
 import Product from "../models/products.js";
 
 export const createProduct = async (req, res) => {
-  const { name, description, category, color, height, width } = req.body;
+  const { name, price, description, category, color, height, width } =
+    await req.body;
   try {
     const product = new Product({
       name,
+      price,
       description,
       category,
       color,

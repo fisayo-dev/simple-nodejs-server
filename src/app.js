@@ -14,6 +14,8 @@ app.head("/health", (req, res) => {
   res.send("OK");
 });
 
+app.use(express.json());
+
 app.post("/products", createProduct);
 
 app.listen(PORT ?? 4000, async () => {
