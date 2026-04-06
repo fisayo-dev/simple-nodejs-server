@@ -8,6 +8,8 @@ const productSchema = new mongoose.Schema({
   color: { type: String },
   height: { type: Number },
   width: { type: Number },
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now },
 });
 
 const Product = mongoose.model("Product", productSchema);

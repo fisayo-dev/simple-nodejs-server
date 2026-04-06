@@ -19,3 +19,13 @@ export const createProduct = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+export const getProducts = async (req, res) => {
+  const { limit } = req.query;
+  try {
+    const products = await Product.find().limit(limit).sort({ createdAt: -1 });
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
