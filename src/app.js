@@ -3,6 +3,8 @@ import { PORT } from "./config/env.js";
 import connectToDatabase from "./utils/db.js";
 import {
   createProduct,
+  deleteProduct,
+  deleteAllProducts,
   getProductById,
   getProducts,
   updateProduct,
@@ -25,6 +27,8 @@ app.post("/products", createProduct);
 app.get("/products", getProducts);
 app.get("/products/:id", getProductById);
 app.put("/products/:id", updateProduct);
+app.delete("/products/:id", deleteProduct);
+app.delete("/products", deleteAllProducts);
 
 app.listen(PORT ?? 4000, async () => {
   console.log(`Server started running on port ${PORT ?? 4000}`);
