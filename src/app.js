@@ -1,6 +1,7 @@
 import express from "express";
 import { PORT } from "./config/env.js";
 import connectToDatabase from "./utils/db.js";
+import { createProduct } from "./controllers/product.controller.js";
 
 const app = express();
 
@@ -12,6 +13,8 @@ app.get("/health", (req, res) => {
 app.head("/health", (req, res) => {
   res.send("OK");
 });
+
+app.post("/products", createProduct);
 
 app.listen(PORT ?? 4000, async () => {
   console.log(`Server started running on port ${PORT ?? 4000}`);
