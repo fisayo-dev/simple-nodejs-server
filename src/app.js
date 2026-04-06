@@ -23,6 +23,7 @@ app.head("/health", (req, res) => {
 
 app.use(express.json());
 
+// App routes
 app.post("/products", createProduct);
 app.get("/products", getProducts);
 app.get("/products/:id", getProductById);
