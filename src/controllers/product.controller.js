@@ -29,3 +29,29 @@ export const getProducts = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+export const getProductById = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const product = await Product.findById(id);
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const updateProduct = async (req, res) => {
+  const { id } = req.params;
+  const { name, price, description, category, color, height, width } =
+    await req.body;
+  try {
+    const product = await Product.findByIdAndUpdate(
+      id,
+      { name, price, description, category, color, height, width },
+      { new: true },
+    );
+    res.status(200).json({ message: "Product updated successfully", product });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
