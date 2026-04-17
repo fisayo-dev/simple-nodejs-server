@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import { PORT } from "./config/env.js";
 import connectToDatabase from "./utils/db.js";
 import {
@@ -22,6 +23,13 @@ app.head("/health", (req, res) => {
 });
 
 app.use(express.json());
+app.use(
+  cors({
+    origin: "*",
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
+    credentials: true,
+  }),
+);
 
 // App routes
 app.post("/products", createProduct);
